@@ -45,19 +45,19 @@ const REGLAS = [
   // Tu carrera
   [/biom[eé]dic|bioingenier|biomedical|ingenier[ií]a cl[ií]nica|clinical engineer|electromedic|equipos? m[eé]dicos?|dispositivos? m[eé]dicos?|medical (device|equipment)|tecnolog[ií]a biom/i, 5, "carrera"],
   // Sector salud
-  [/cl[ií]nica|hospital|salud|health|m[eé]dic[oa]s?\b|pharma|farmac|laborator|diagn[oó]stic|essalud|minsa|oftalm|odontol|dental|imagenolog|radiolog|rayos x|resonancia|tom[oó]graf|ec[oó]graf|quir[oó]fan|quir[uú]rgic|biotecnolog|sanitari|droguer[ií]a|digemid|esteriliz|ventilador|monitor de signos/i, 2, "salud"],
+  [/cl[ií]nica|hospital|salud|health|m[eé]dic[oa]s?\b|pharma|farmac|laborator|diagn[oó]stic|essalud|minsa|oftalm|odontol|dental|imagenolog|radiolog|rayos x|resonancia|tom[oó]graf|ec[oó]graf|quir[oó]fan|quir[uú]rgic|biotecnolog|sanitari|droguer[ií]a|digemid|esteriliz|ventilador|monitor de signos|medical|medtech|med tech|healthcare|life sciences|pharmaceutical|patient|johnson ?& ?johnson|\bj&j\b|philips|siemens healthineers|ge health|medtronic|baxter|abbott|roche|bayer|pfizer|novartis|sanofi|astrazeneca|b\.? ?braun|mindray|dr[aä]ger|stryker|olympus|fresenius|boston scientific|becton|zeiss|sysmex|beckman|biom[eé]rieux|edwards lifesciences|hamilton medical|nihon kohden/i, 2, "salud"],
   // Carreras afines
-  [/electr[oó]nic|mecatr[oó]nic|el[eé]ctric|mec[aá]nic|industrial|telecomunicac|automatizaci|instrumentaci|f[ií]sic[oa] (m[eé]dic|aplic)|ingenier[ií]a de sistemas|ingenier[ií]a qu[ií]mica|ciencias e ingenier/i, 2, "afin"],
+  [/electr[oó]nic|mecatr[oó]nic|el[eé]ctric|mec[aá]nic|industrial|telecomunicac|automatizaci|instrumentaci|f[ií]sic[oa] (m[eé]dic|aplic)|ingenier[ií]a de sistemas|ingenier[ií]a qu[ií]mica|ciencias e ingenier|electronics?\b|electrical|mechatronics?|mechanical|industrial engineer|instrumentation/i, 2, "afin"],
   // Roles técnicos que encajan con tu perfil
-  [/mantenimiento|soporte t[eé]cnico|servicio t[eé]cnico|field service|ingenier[oa] de (servicio|campo|aplicaciones)|especialista de producto|product specialist|aplicaciones cl[ií]nicas|calibraci|metrolog|validaci[oó]n|aseguramiento de (la )?calidad|control de calidad|asuntos regulatorios|regulatory|buenas pr[aá]cticas|\bbpm\b|gesti[oó]n de (equipos|tecnolog)|ventas t[eé]cnicas|venta de equipos|instalaci[oó]n de equipos/i, 2, "rol"],
+  [/mantenimiento|soporte t[eé]cnico|servicio t[eé]cnico|field service|ingenier[oa] de (servicio|campo|aplicaciones)|especialista de producto|product specialist|aplicaciones cl[ií]nicas|calibraci|metrolog|validaci[oó]n|aseguramiento de (la )?calidad|control de calidad|asuntos regulatorios|regulatory|buenas pr[aá]cticas|\bbpm\b|gesti[oó]n de (equipos|tecnolog)|ventas t[eé]cnicas|venta de equipos|instalaci[oó]n de equipos|service engineer|field engineer|maintenance|quality (engineer|assurance|control)|manufacturing engineer|process engineer|development engineer|r&d|lab(oratory)? engineer|systems engineer|validation|clinical (specialist|engineer|application)|applications? specialist|technical support|calibration|biomedical technician/i, 2, "rol"],
   // Prácticas / estudiante
   [/practicante|(?<!buenas )pr[aá]cticas?|pre[\s-]?profesional|trainee|intern\b|internship|pasant[ií]a|estudiante|[uú]ltimos? ciclos?/i, 3, "practica"],
   // Puestos de ingeniero para quien recién empieza
-  [/\bjunior\b|\bjr\.?\b|reci[eé]n egresad|sin experiencia|0 ?a ?1 a[nñ]o|1 a[nñ]o de experiencia|entry level/i, 2, "junior"],
+  [/\bjunior\b|\bjr\.?\b|reci[eé]n egresad|sin experiencia|0 ?a ?1 a[nñ]o|1 a[nñ]o de experiencia|entry[\s-]level|\bassociate\b|graduate\b/i, 2, "junior"],
   // Proyectos e investigación
   [/proyecto|investigaci[oó]n|innovaci[oó]n|research|startup|i\+d/i, 1, "proyecto"],
   // Restan: experiencia o cargos que no aplican
-  [/\bsenior\b|\bsr\.?\b|\bjefe|jefatura|gerente|manager|director|\blead\b|supervisor|coordinador/i, -4, "neg"],
+  [/\bsenior\b|\bsr\.?\b|\bjefe|jefatura|gerente|manager|director|\blead\b|supervisor|coordinador|\bprincipal\b|\bstaff engineer|head of/i, -4, "neg"],
   [/([3-9]|\d{2})\+? a[nñ]os de experiencia|experiencia (m[ií]nima )?de ([3-9]|\d{2}) a[nñ]os|([3-9]|\d{2})\+? years/i, -4, "neg"],
   [/colegiad|habilitad[oa] (por|en) el colegio|titulad[oa]|enfermer|m[eé]dico cirujano|obstetr|odont[oó]log|psic[oó]log|nutricionista|qu[ií]mico farmac[eé]utico|tecn[oó]log[oa] m[eé]dic|t[eé]cnic[oa] en enfermer|visitador m[eé]dico|cajer|vendedor de tienda|delivery|conductor|almacener/i, -5, "neg"]
 ];
@@ -65,8 +65,8 @@ const REGLAS = [
 // Tipo de oferta (el primero que coincide)
 const TIPOS = [
   ["publico", /minsa|essalud|ministerio|gobierno|municipal|diresa|\bdiris\b|servir|instituto nacional|hospital nacional|\binen\b|\bino\b|\binsn\b|sector p[uú]blico|convocatoria cas/i],
-  ["farma", /farmac|pharma|laboratorios?\b(?! cl[ií]nico)|droguer[ií]a|digemid|\bbpm\b|buenas pr[aá]cticas de manufactura/i],
-  ["equipos", /equipos? m[eé]dicos?|dispositivos? m[eé]dicos?|electromedic|medical (device|equipment)|servicio t[eé]cnico|field service|product specialist|especialista de producto|siemens healthineers|philips|ge health|mindray|medtronic|dr[aä]ger|stryker|olympus|fresenius|baxter|b\.? ?braun|abbott|roche diagnostics|venta de equipos/i],
+  ["farma", /farmac|pharma|bayer|pfizer|novartis|sanofi|astrazeneca|laboratorios?\b(?! cl[ií]nico)|droguer[ií]a|digemid|\bbpm\b|buenas pr[aá]cticas de manufactura/i],
+  ["equipos", /equipos? m[eé]dicos?|dispositivos? m[eé]dicos?|electromedic|medical (device|equipment)|servicio t[eé]cnico|field service|product specialist|especialista de producto|siemens healthineers|philips|ge health|mindray|medtronic|dr[aä]ger|stryker|olympus|fresenius|baxter|b\.? ?braun|abbott|roche diagnostics|venta de equipos|medtech|med tech|johnson ?& ?johnson|boston scientific|becton|zeiss|edwards lifesciences|hamilton medical|nihon kohden|sysmex|beckman/i],
   ["clinica", /cl[ií]nica|hospital|centro de salud|policl[ií]nico|laboratorio cl[ií]nico|centro m[eé]dico|salud/i],
   ["proyectos", /proyecto|investigaci[oó]n|innovaci[oó]n|research|startup|universidad/i]
 ];
@@ -97,7 +97,7 @@ function evaluar(texto) {
 }
 
 /* ---------- Lectura de un correo ---------- */
-const BASURA = /darse de baja|desuscrib|unsubscribe|cancelar (la )?suscrip|preferencias de|configuraci[oó]n de|privacidad|privacy|centro de ayuda|help center|t[eé]rminos y|terms of|ver (todas|todos|m[aá]s)|see (all|more)|view (all|more)|descarga la|download|app store|google play|mi perfil|tu perfil|mi cuenta|iniciar sesi|sign in|(editar|administrar|gestionar) (tus |la |las )?alertas?|manage (your )?(alerts|preferences|settings)|©|copyright|pol[ií]tica de|cookies|^postular|^apply|^ver empleo|^ver oferta|^view job|^ver detalle/i;
+const BASURA = /darse de baja|desuscrib|unsubscribe|cancelar (la )?suscrip|preferencias de|configuraci[oó]n de|privacidad|privacy|centro de ayuda|help center|t[eé]rminos y|terms of|ver (todas|todos|m[aá]s)|see (all|more)|view (all|more)|descarga la|download|app store|google play|mi perfil|tu perfil|mi cuenta|iniciar sesi|sign in|(editar|administrar|gestionar) (tus |la |las )?alertas?|manage (your )?(alerts|preferences|settings)|©|copyright|pol[ií]tica de|cookies|^postular|^apply|^ver empleo|^ver oferta|^view job|^ver detalle|^(revisa|ver) las vacantes|aviso legal|^contact(ar|o|anos|en)?$|^condiciones|^inicio$|^home$|^jobs?$|^empleos?$/i;
 
 function decodificar(s) {
   return String(s || "")
