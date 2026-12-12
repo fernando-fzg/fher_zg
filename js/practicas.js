@@ -6,12 +6,9 @@
    ===================================================================== */
 (function () {
   const CATEGORIAS = {
-    preprofesional: { n: "Practicante preprofesional", d: "Para estudiantes de últimos ciclos",
-      busquedas: ["practicante ingeniería biomédica", "practicante pre profesional equipos médicos", "practicante ingeniería clínica", "practicante electrónica hospital", "practicante mantenimiento clínica"] },
-    profesional: { n: "Practicante profesional", d: "Para egresados y bachilleres",
-      busquedas: ["practicante profesional ingeniería biomédica", "prácticas profesionales equipos médicos", "trainee ingeniería biomédica", "practicante profesional ingeniería electrónica salud"] },
-    ingeniero: { n: "Ingeniero biomédico", d: "Puestos de ingeniero junior",
-      busquedas: ["ingeniero biomédico", "ingeniero biomédico junior", "ingeniero clínico", "ingeniero de servicio equipos médicos", "especialista de producto equipos médicos"] }
+    preprofesional: { n: "Practicante preprofesional", d: "Para estudiantes de últimos ciclos" },
+    profesional: { n: "Practicante profesional", d: "Para egresados y bachilleres" },
+    ingeniero: { n: "Ingeniero biomédico", d: "Puestos de ingeniero junior" }
   };
   const TIPOS = {
     clinica: "Clínicas y hospitales",
@@ -35,7 +32,7 @@
     todas: () => true
   };
 
-  let ofertas = [], meta = null, loaded = false, editing = null;
+  let ofertas = [], loaded = false, editing = null;
   const vistasAhora = new Set();   // vistas en esta sesión: ya no cuentan en el menú, pero conservan la etiqueta NUEVA
   const filtro = { cat: "all", tipo: "all", estado: "disponibles", q: "", orden: "puntaje" };
 
@@ -58,11 +55,6 @@
       if (local()) return structuredClone(Store.get("ofertas", []));
       const { data, error } = await Store.sb.from("ofertas").select("*").order("creada", { ascending: false }).limit(1000);
       if (error) throw error;
-      return data;
-    },
-    async meta() {
-      if (local()) return null;
-      const { data } = await Store.sb.from("ofertas_meta").select("valor,actualizada").eq("clave", "ultima_revision").maybeSingle();
       return data;
     },
     async upsert(o) {
@@ -94,7 +86,7 @@
 
   async function load() {
     try {
-      [ofertas, meta] = await Promise.all([DB.list(), DB.meta()]);
+      ofertas = await DB.list();
       loaded = true;
     } catch (e) {
       console.error(e);
@@ -113,10 +105,6 @@
 
   /* ---------- Vista ---------- */
   const fecha = (s) => { if (!s) return ""; const d = new Date(s); return `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`; };
-  const hace = (s) => {
-    const min = Math.round((Date.now() - new Date(s)) / 6e4);
-    return min < 60 ? `hace ${min} min` : min < 1440 ? `hace ${Math.round(min / 60)} h` : `hace ${Math.round(min / 1440)} días`;
-  };
 
   function visibles() {
     const q = filtro.q.trim().toLowerCase();
@@ -208,20 +196,7 @@
       : "Aún no hay ofertas. Cuando el lector de alertas encuentre convocatorias para tu perfil aparecerán aquí; también puedes agregarlas a mano."}</p></div>`;
   }
 
-  function renderInfo() {
-    $("#jobLast").textContent = local()
-      ? "Modo local: el lector de correos solo funciona con Supabase."
-      : !cfg().activo ? "Búsqueda apagada: el lector no guarda ofertas nuevas."
-      : meta ? `Última revisión del lector: ${hace(meta.actualizada)} (${meta.valor?.nuevas ?? 0} nuevas).`
-      : "El lector de correos aún no ha enviado datos.";
-    const enc = encodeURIComponent;
-    $("#jobSearches").innerHTML = Object.entries(CATEGORIAS).filter(([k]) => catOn(k)).map(([, c]) =>
-      `<li class="jsearch-cat">${c.n}</li>` + c.busquedas.map((b) => `<li>${esc(b)}
-        <a href="https://www.linkedin.com/jobs/search/?keywords=${enc(b)}&location=${enc("Lima, Perú")}" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://pe.indeed.com/jobs?q=${enc(b)}&l=Lima" target="_blank" rel="noopener">Indeed</a></li>`).join("")).join("");
-  }
-
-  function paint() { renderSwitch(); renderCategorias(); renderKpis(); renderFiltros(); renderLista(); renderInfo(); badge(); }
+  function paint() { renderSwitch(); renderCategorias(); renderKpis(); renderFiltros(); renderLista(); badge(); }
 
   async function render() {
     if (!loaded && !(await load())) return;

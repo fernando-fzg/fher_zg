@@ -95,7 +95,7 @@ Alertas por correo ──► Apps Script (cada 2 h, en tu Gmail) ──► Supab
 2. En una consulta nueva, ejecuta el bloque **PASO SIGUIENTE** que está al final de ese archivo. Te devuelve un **token**: cópialo, solo se muestra esa vez.
 
 ### 2. Crear las alertas de empleo
-En cada plataforma, haz una búsqueda y activa la alerta por correo (frecuencia diaria o inmediata). En el panel, **Prácticas → Búsquedas sugeridas** trae enlaces listos para LinkedIn e Indeed. Ejemplos: *practicante ingeniería biomédica*, *practicante equipos médicos*, *practicante ingeniería clínica*, *practicante electrónica hospital*, *practicante mantenimiento clínica*. Las alertas deben llegar al Gmail donde instales el lector.
+En cada plataforma, haz una búsqueda y activa la alerta por correo (frecuencia diaria o inmediata). Ejemplos: *practicante ingeniería biomédica*, *practicante equipos médicos*, *practicante ingeniería clínica*, *practicante electrónica hospital*, *practicante mantenimiento clínica*, *practicante profesional ingeniería biomédica*, *ingeniero biomédico junior*, *ingeniero de servicio equipos médicos*. Las alertas deben llegar al Gmail donde instales el lector.
 
 ### 3. Instalar el lector (Google Apps Script)
 1. Entra a <https://script.google.com> con la cuenta de Gmail que recibe las alertas → **Nuevo proyecto**.

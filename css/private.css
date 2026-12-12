@@ -194,7 +194,6 @@ dialog .foot .left { margin-right: auto; }
 .job-notes { font-size: .82rem; color: var(--muted); white-space: pre-wrap; }
 .job-side { display: grid; gap: 6px; justify-items: end; }
 .job-estado { width: auto; border-width: 2px; font-size: .8rem; padding: .35em .6em; }
-.jsearch-cat { list-style: none; margin: 8px 0 0 -18px; font: 700 .66rem var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
 /* Interruptores */
 .switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; position: relative; user-select: none; }
 .switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
@@ -218,8 +217,6 @@ dialog .foot .left { margin-right: auto; }
 .jcat.sel .jcat-main em { color: var(--ink); }
 #view-practicas.paused .jobs, #view-practicas.paused .kpis { opacity: .7; }
 .job-apply.undo { color: var(--muted); }
-.jsearch { padding-left: 18px; margin: 6px 0 0; display: grid; gap: 6px; font-size: .82rem; }
-.jsearch a { font-size: .74rem; margin-left: 6px; }
 @media (max-width: 640px) { .job { grid-template-columns: 1fr; } .job-side { justify-items: start; grid-auto-flow: column; } }
 
 /* Impresión del horario */
