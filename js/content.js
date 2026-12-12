@@ -15,21 +15,21 @@ window.CONTENT = {
   // true = foto SIN fondo (PNG transparente, ej. assets/foto.png) que "sale" del círculo amarillo.
   // false = foto normal recortada dentro del círculo.
   photoCutout: false,
-  cv: { es: "assets/cv-es.pdf", en: "assets/cv-es.pdf" },
+  cv: { es: "assets/cv-es.pdf", en: "assets/cv-en.pdf" },
 
   tagline: {
-    es: "Diseño soluciones que conectan la ingeniería con la salud: señales biomédicas, modelado fisiológico y dispositivos médicos.",
-    en: "I design solutions that bridge engineering and health: biomedical signals, physiological modeling and medical devices."
+    es: "Ingeniería clínica: que los equipos médicos de cada hospital estén disponibles, seguros y bien mantenidos.",
+    en: "Clinical engineering: keeping every hospital's medical equipment available, safe and well maintained."
   },
 
   about: {
     es: [
       "Soy estudiante de último año de Ingeniería Biomédica en la Pontificia Universidad Católica del Perú (PUCP). Antes de la universidad trabajé como técnico mecánico en Ferreyros, y desde 2022 he dado soporte técnico a equipos audiovisuales y electrónicos en las aulas de la PUCP.",
-      "Mi meta es desarrollarme en Ingeniería Clínica: que la tecnología médica de un hospital esté siempre disponible, segura y bien gestionada, porque detrás de cada equipo hay un paciente que depende de él. Mi experiencia laboral me enseñó la disciplina del mantenimiento preventivo y correctivo; la ingeniería biomédica me da las bases para aplicarla a dispositivos médicos. Actualmente, busco prácticas en hospitales, empresas de equipamiento médico o áreas de gestión de tecnología sanitaria."
+      "Mi meta es desarrollarme en Ingeniería Clínica: que la tecnología médica de un hospital esté siempre disponible, segura y bien gestionada, porque detrás de cada equipo hay un paciente que depende de él. Mi experiencia laboral me enseñó la disciplina del mantenimiento preventivo y correctivo; la ingeniería biomédica me da las bases para aplicarla a dispositivos médicos. Busco prácticas en ingeniería clínica: en departamentos de ingeniería clínica de hospitales y clínicas, o en empresas de venta y mantenimiento de equipos médicos."
     ],
     en: [
       "I am a final-year Biomedical Engineering student at Pontificia Universidad Católica del Perú (PUCP). Before university I worked as a mechanical technician at Ferreyros, and since 2022 I have provided technical support for audiovisual and electronic classroom equipment at PUCP.",
-      "My goal is to grow in Clinical Engineering: making sure a hospital's medical technology is always available, safe and well managed, because behind every device there is a patient who depends on it. My work experience taught me the discipline of preventive and corrective maintenance; biomedical engineering gives me the foundation to apply it to medical devices. I am currently looking for internships in hospitals, medical equipment companies or healthcare technology management."
+      "My goal is to grow in Clinical Engineering: making sure a hospital's medical technology is always available, safe and well managed, because behind every device there is a patient who depends on it. My work experience taught me the discipline of preventive and corrective maintenance; biomedical engineering gives me the foundation to apply it to medical devices. I am looking for clinical engineering internships: in the clinical engineering departments of hospitals and clinics, or at medical equipment sales and service companies."
     ]
   },
 
@@ -38,14 +38,14 @@ window.CONTENT = {
     { k: { es: "Ciclo", en: "Year" }, v: { es: "Último año", en: "Final year" } },
     { k: { es: "Ubicación", en: "Location" }, v: "Lima, Perú" },
     { k: { es: "Idiomas", en: "Languages" }, v: { es: "Español (nativo), Inglés (intermedio)", en: "Spanish (native), English (intermediate)" } },
-    { k: { es: "Estado", en: "Status" }, v: { es: "Abierto a prácticas e investigación", en: "Open to internships & research" } }
+    { k: { es: "Estado", en: "Status" }, v: { es: "Disponible para prácticas en ingeniería clínica", en: "Available for clinical engineering internships" } }
   ],
 
   interests: [
     { ico: "✚", t: { es: "Ingeniería clínica", en: "Clinical engineering" }, d: { es: "Tecnología médica segura y disponible en hospitales y centros de salud.", en: "Safe, available medical technology in hospitals and health centers." } },
-    { ico: "♥", t: { es: "Dispositivos biomédicos", en: "Biomedical devices" }, d: { es: "Funcionamiento, evaluación y seguridad de equipos de diagnóstico y terapia.", en: "Operation, evaluation and safety of diagnostic and therapy equipment." } },
-    { ico: "⚙", t: { es: "Gestión y mantenimiento de equipos médicos", en: "Medical equipment management & maintenance" }, d: { es: "Inventario, mantenimiento preventivo y correctivo, y ciclo de vida de la tecnología.", en: "Inventory, preventive and corrective maintenance, and technology life cycle." } },
-    { ico: "⬡", t: { es: "Biomecánica", en: "Biomechanics" }, d: { es: "Análisis del movimiento humano y aplicaciones en rehabilitación.", en: "Human movement analysis and rehabilitation applications." } }
+    { ico: "⚙", t: { es: "Mantenimiento de equipos médicos", en: "Medical equipment maintenance" }, d: { es: "Mantenimiento preventivo y correctivo, diagnóstico de fallas y verificación del funcionamiento.", en: "Preventive and corrective maintenance, fault diagnosis and performance verification." } },
+    { ico: "♥", t: { es: "Seguridad de equipos médicos", en: "Medical equipment safety" }, d: { es: "Uso seguro de equipos de diagnóstico y terapia para pacientes y personal de salud.", en: "Safe use of diagnostic and therapy equipment for patients and healthcare staff." } },
+    { ico: "▦", t: { es: "Gestión de tecnología sanitaria", en: "Healthcare technology management" }, d: { es: "Inventario, planificación del mantenimiento y ciclo de vida de los equipos.", en: "Inventory, maintenance planning and equipment life cycle." } }
   ],
 
   projects: [
@@ -90,12 +90,14 @@ window.CONTENT = {
   experience: [
     {
       type: "work",
-      period: { es: "Sep 2022 — Ago 2026 · 5 periodos", en: "Sep 2022 — Aug 2026 · 5 terms" },
+      period: { es: "Sep 2022 — Ago 2026 · Medio tiempo", en: "Sep 2022 — Aug 2026 · Part-time" },
       title: { es: "Auxiliar de Intendencia de Aulas", en: "Classroom Services Assistant" },
       org: "PUCP",
       points: [
-        { es: "Soporte técnico de equipos audiovisuales y electrónicos en aulas.", en: "Technical support for audiovisual and electronic classroom equipment." },
-        { es: "Atención de incidencias durante las clases.", en: "Incident response during classes." }
+        { es: "Verificación del correcto funcionamiento de equipos electrónicos y sistemas audiovisuales en aulas.", en: "Checked that electronic equipment and audiovisual systems in classrooms worked properly." },
+        { es: "Soporte técnico y atención de incidencias durante las clases.", en: "Provided technical support and handled incidents during classes." },
+        { es: "Elaboración de reportes de incidencias técnicas y seguimiento hasta su atención.", en: "Wrote technical incident reports and followed them up until resolved." },
+        { es: "Coordinación de incidencias técnicas y atención directa a usuarios (docentes).", en: "Coordinated technical incidents and supported users (faculty) directly." }
       ],
       // Imagen referencial tomada de PuntoEdu PUCP (se muestra desde su servidor, con enlace a la fuente)
       image: {
@@ -106,7 +108,7 @@ window.CONTENT = {
     },
     {
       type: "edu",
-      period: { es: "Feb 2018 — Actualidad", en: "Feb 2018 — Present" },
+      period: { es: "Último año", en: "Final year" },
       title: { es: "Ingeniería Biomédica", en: "Biomedical Engineering" },
       org: "PUCP",
       points: [
@@ -140,23 +142,53 @@ window.CONTENT = {
     }
   ],
 
-  // Revisa los grupos de ejemplo: solo "Soporte y ofimática" viene de tus documentos.
+  // Solo habilidades que puedes demostrar (CV, experiencia, certificados o proyectos).
   skills: [
     {
-      ico: "▣",
-      g: { es: "Soporte y ofimática", en: "Support & office tools" },
+      ico: "⚙",
+      g: { es: "Mantenimiento y diagnóstico", en: "Maintenance & diagnostics" },
       items: [
-        { es: "Equipos audiovisuales", en: "Audiovisual equipment" },
-        { es: "Equipos electrónicos", en: "Electronic equipment" },
-        { es: "Atención de incidencias", en: "Incident response" },
-        { es: "Excel (intermedio)", en: "Excel (intermediate)" },
-        { es: "Word (intermedio)", en: "Word (intermediate)" }
+        { es: "Mantenimiento preventivo y correctivo", en: "Preventive and corrective maintenance" },
+        { es: "Diagnóstico de fallas eléctricas con lectura de planos", en: "Electrical fault diagnosis using schematics" },
+        { es: "Verificación del funcionamiento de equipos electrónicos", en: "Performance checks of electronic equipment" },
+        { es: "Interpretación de manuales técnicos y especificaciones", en: "Reading technical manuals and specifications" }
       ]
     },
-    { ico: "〰", g: { es: "Señales e instrumentación", en: "Signals & instrumentation" }, items: ["ECG/EMG", "Filtros digitales", "Amplificadores", "Adquisición de datos"] },
-    { ico: "⌘", g: { es: "Programación", en: "Programming" }, items: ["Python", "MATLAB", "C/C++", "Git"] },
-    { ico: "⚙", g: { es: "Diseño y prototipado", en: "Design & prototyping" }, items: ["SolidWorks", "Impresión 3D", "Arduino", "ESP32", "KiCad"] },
-    { ico: "✚", g: { es: "Normativa y gestión", en: "Regulation & management" }, items: ["ISO 13485", "IEC 60601", "ISO 14971", "Gestión de tecnología"] }
+    {
+      ico: "〰",
+      g: { es: "Electrónica e instrumentación", en: "Electronics & instrumentation" },
+      items: [
+        { es: "Instrumentación electrónica", en: "Electronic instrumentation" },
+        { es: "Electrónica analógica y digital", en: "Analog and digital electronics" }
+      ]
+    },
+    {
+      ico: "▣",
+      g: { es: "Soporte técnico", en: "Technical support" },
+      items: [
+        { es: "Equipos audiovisuales y electrónicos", en: "Audiovisual and electronic equipment" },
+        { es: "Reportes y seguimiento de incidencias", en: "Incident reporting and follow-up" },
+        { es: "Atención a usuarios", en: "User support" }
+      ]
+    },
+    {
+      ico: "⌘",
+      g: { es: "Desarrollo de software", en: "Software development" },
+      items: [
+        { es: "Kotlin y Android (Jetpack Compose)", en: "Kotlin and Android (Jetpack Compose)" },
+        { es: "Bases de datos: Room y Supabase", en: "Databases: Room and Supabase" },
+        { es: "Python y MATLAB (básico)", en: "Python and MATLAB (basic)" }
+      ]
+    },
+    {
+      ico: "✚",
+      g: { es: "Ofimática y seguridad", en: "Office tools & safety" },
+      items: [
+        { es: "Excel (intermedio): fórmulas, tablas y dashboards", en: "Excel (intermediate): formulas, tables and dashboards" },
+        { es: "Word (intermedio)", en: "Word (intermediate)" },
+        { es: "Prevención de riesgos laborales", en: "Occupational risk prevention" }
+      ]
+    }
   ],
 
 
@@ -189,8 +221,8 @@ window.CONTENT = {
 
   links: {
     email: "fernando.zela@pucp.edu.pe",
-    linkedin: "",       // https://www.linkedin.com/in/...
-    github: "",         // https://github.com/...
+    linkedin: "https://www.linkedin.com/in/fernando-zela",
+    github: "https://github.com/fernando-fzg",
     orcid: "",          // https://orcid.org/...
     scholar: "",        // Google Scholar
     researchgate: ""
