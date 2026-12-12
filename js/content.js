@@ -50,21 +50,37 @@ window.CONTENT = {
 
   projects: [
     {
-      todo: true,
-      title: { es: "Proyecto 1 — [Nombre]", en: "Project 1 — [Name]" },
-      period: "2025",
-      category: "devices",
-      image: "",                       // ej. "assets/proyecto1.jpg"
-      link: "",                        // ej. repo de GitHub o póster
-      problem: { es: "[¿Qué problema clínico o técnico resolvía?]", en: "[What clinical or technical problem did it address?]" },
-      solution: { es: "[¿Qué construiste o diseñaste? ¿Cuál fue tu rol?]", en: "[What did you build or design? What was your role?]" },
-      result: { es: "[Resultado medible: precisión, costo, premio, publicación…]", en: "[Measurable outcome: accuracy, cost, award, publication…]" },
-      tags: ["Arduino", "Python"]
+      title: { es: "AmblyoKids — App de terapia para la ambliopía infantil", en: "AmblyoKids — Therapy app for childhood amblyopia" },
+      period: "2026",
+      category: "software",
+      image: "assets/proyectos/amblyokids-premio.webp",
+      imagePosition: "50% 78%",        // qué parte de la foto se ve en la miniatura
+      // Imagen referencial del post donde mencionan al equipo (con enlace a la fuente)
+      imageSource: { source: "Instagram · Ciencias e Ingeniería PUCP", url: "https://www.instagram.com/p/DduwpNXFV5u/?img_index=2" },
+      link: "https://www.instagram.com/p/DduwpNXFV5u/?img_index=2",
+      problem: {
+        es: "La ambliopía (\"ojo vago\") debe tratarse en la infancia, pero el tratamiento es poco atractivo para los niños y es difícil saber si lo cumplen en casa.",
+        en: "Amblyopia (\"lazy eye\") must be treated in childhood, but treatment is unappealing to children and it is hard to know whether they follow it at home."
+      },
+      solution: {
+        es: "App Android para niños de 4 a 7 años con ambliopía: test de agudeza visual con optotipos E (escala logMAR/Snellen) y control de distancia con la cámara; juegos y terapias dicópticas con lentes anaglifos y filtros rojo/verde ajustables; monitoreo con la cámara frontal (ML Kit y un modelo de IA entrenable en el propio celular) del rostro, el uso de los lentes y la atención; y un reporte de sesiones con la evolución del logMAR y la adherencia para el profesional de salud.",
+        en: "Android app for children aged 4 to 7 with amblyopia: visual acuity test with E optotypes (logMAR/Snellen scale) and camera-based distance control; dichoptic games and therapies with anaglyph glasses and adjustable red/green filters; front-camera monitoring (ML Kit and an on-device trainable AI model) of the face, glasses use and attention; and a session report with logMAR progress and adherence for the eye-care professional."
+      },
+      role: {
+        es: "Desarrollador del aplicativo y de la base de datos: programé la app en Kotlin con Jetpack Compose, la base de datos local (Room) y su sincronización con la nube (Supabase), además de la página web del proyecto. Equipo: Sebastian Norabuena, Mariel Sánchez, Xiomara Apaza, Alessia Cerna, Fernando Zela y David Aguilar.",
+        en: "App and database developer: I built the app in Kotlin with Jetpack Compose, the local database (Room) and its cloud sync (Supabase), as well as the project website. Team: Sebastian Norabuena, Mariel Sánchez, Xiomara Apaza, Alessia Cerna, Fernando Zela and David Aguilar."
+      },
+      result: {
+        es: "Primer puesto en la categoría Desarrollo de Innovación Tecnológica en Oftalmología del II Congreso, Curso y Jornada Oftalmociencia Innova 2026 LATAM (Lima), organizado por el Instituto Nacional de Oftalmología (INO) junto con APEC, IMO, Fundación Visión e IAPB.",
+        en: "First place in the Technological Innovation Development in Ophthalmology category at the II Oftalmociencia Innova 2026 LATAM Congress (Lima), organized by Peru's National Institute of Ophthalmology (INO) with APEC, IMO, Fundación Visión and IAPB."
+      },
+      tags: ["Kotlin", "Jetpack Compose", "Room", "Supabase", "CameraX", "ML Kit", "Unity"]
     }
   ],
 
   // Categorías para el filtro de proyectos
   categories: {
+    software: { es: "Software de salud", en: "Health software" },
     devices: { es: "Dispositivos", en: "Devices" },
     modeling: { es: "Modelado", en: "Modeling" },
     signals: { es: "Señales", en: "Signals" },

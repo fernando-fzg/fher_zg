@@ -11,7 +11,7 @@
       "sec.about": "Sobre mí", "sec.interests": "Intereses de investigación", "sec.projects": "Proyectos",
       "sec.experience": "Trayectoria", "sec.skills": "Habilidades",
       "sec.certs": "Certificaciones", "sec.contact": "Hablemos",
-      "proj.problem": "Problema", "proj.solution": "Solución", "proj.result": "Resultado", "proj.all": "Todos",
+      "proj.problem": "Problema", "proj.solution": "Solución", "proj.result": "Resultado", "proj.role": "Mis funciones", "proj.all": "Todos",
       "proj.link": "Ver más →", "proj.noimg": "[ imagen del proyecto ]",
       "contact.intro": "¿Tienes una propuesta de investigación, prácticas o colaboración? Escríbeme.",
       "contact.name": "Nombre", "contact.email": "Correo", "contact.message": "Mensaje", "contact.send": "Enviar mensaje",
@@ -27,7 +27,7 @@
       "sec.about": "About me", "sec.interests": "Research interests", "sec.projects": "Projects",
       "sec.experience": "Journey", "sec.skills": "Skills",
       "sec.certs": "Certifications", "sec.contact": "Let's talk",
-      "proj.problem": "Problem", "proj.solution": "Solution", "proj.result": "Result", "proj.all": "All",
+      "proj.problem": "Problem", "proj.solution": "Solution", "proj.result": "Result", "proj.role": "My role", "proj.all": "All",
       "proj.link": "Learn more →", "proj.noimg": "[ project image ]",
       "contact.intro": "Have a research, internship or collaboration opportunity? Get in touch.",
       "contact.name": "Name", "contact.email": "Email", "contact.message": "Message", "contact.send": "Send message",
@@ -118,13 +118,15 @@
     const list = C.projects.filter((p) => filter === "all" || p.category === filter);
     $("#projectList").innerHTML = list.map((p) => `
       <article class="card project reveal">
-        <div class="thumb">${p.image ? `<img src="${esc(p.image)}" alt="">` : `<span>${UI[lang]["proj.noimg"]}</span>`}</div>
+        <div class="thumb">${p.image ? `<img src="${esc(p.image)}" alt="${esc(t(p.title))}"${p.imagePosition ? ` style="object-position:${esc(p.imagePosition)}"` : ""}>` : `<span>${UI[lang]["proj.noimg"]}</span>`}</div>
+        ${p.imageSource ? `<div class="thumb-src">${UI[lang]["exp.ref"]} · <a href="${esc(p.imageSource.url)}" target="_blank" rel="noopener">${esc(p.imageSource.source)}</a></div>` : ""}
         <div class="body">
           <div class="period">${esc(p.period)} · ${esc(t(C.categories[p.category]) || "")}</div>
           <h3>${esc(t(p.title))}${todo(p)}</h3>
           <dl>
             <div><dt>${UI[lang]["proj.problem"]}</dt><dd>${esc(t(p.problem))}</dd></div>
             <div><dt>${UI[lang]["proj.solution"]}</dt><dd>${esc(t(p.solution))}</dd></div>
+            ${p.role ? `<div><dt>${UI[lang]["proj.role"]}</dt><dd>${esc(t(p.role))}</dd></div>` : ""}
             <div><dt>${UI[lang]["proj.result"]}</dt><dd>${esc(t(p.result))}</dd></div>
           </dl>
           <div class="tags">${p.tags.map((x) => `<span class="tag">${esc(x)}</span>`).join("")}</div>
