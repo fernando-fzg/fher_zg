@@ -24,18 +24,18 @@ window.CONTENT = {
 
   about: {
     es: [
-      "Soy estudiante de octavo ciclo de Ingeniería Biomédica en la Pontificia Universidad Católica del Perú (PUCP). Antes de la universidad trabajé como técnico mecánico en Ferreyros, y desde 2022 he dado soporte técnico a equipos audiovisuales y electrónicos en las aulas de la PUCP.",
+      "Soy estudiante de último año de Ingeniería Biomédica en la Pontificia Universidad Católica del Perú (PUCP). Antes de la universidad trabajé como técnico mecánico en Ferreyros, y desde 2022 he dado soporte técnico a equipos audiovisuales y electrónicos en las aulas de la PUCP.",
       "Mi meta es desarrollarme en Ingeniería Clínica: que la tecnología médica de un hospital esté siempre disponible, segura y bien gestionada, porque detrás de cada equipo hay un paciente que depende de él. Mi experiencia laboral me enseñó la disciplina del mantenimiento preventivo y correctivo; la ingeniería biomédica me da las bases para aplicarla a dispositivos médicos. Actualmente, busco prácticas en hospitales, empresas de equipamiento médico o áreas de gestión de tecnología sanitaria."
     ],
     en: [
-      "I am an eighth-semester Biomedical Engineering student at Pontificia Universidad Católica del Perú (PUCP). Before university I worked as a mechanical technician at Ferreyros, and since 2022 I have provided technical support for audiovisual and electronic classroom equipment at PUCP.",
+      "I am a final-year Biomedical Engineering student at Pontificia Universidad Católica del Perú (PUCP). Before university I worked as a mechanical technician at Ferreyros, and since 2022 I have provided technical support for audiovisual and electronic classroom equipment at PUCP.",
       "My goal is to grow in Clinical Engineering: making sure a hospital's medical technology is always available, safe and well managed, because behind every device there is a patient who depends on it. My work experience taught me the discipline of preventive and corrective maintenance; biomedical engineering gives me the foundation to apply it to medical devices. I am currently looking for internships in hospitals, medical equipment companies or healthcare technology management."
     ]
   },
 
   facts: [
     { k: { es: "Universidad", en: "University" }, v: "Pontificia Universidad Católica del Perú (PUCP)" },
-    { k: { es: "Ciclo", en: "Semester" }, v: { es: "Octavo ciclo (VIII)", en: "Eighth semester (VIII)" } },
+    { k: { es: "Ciclo", en: "Year" }, v: { es: "Último año", en: "Final year" } },
     { k: { es: "Ubicación", en: "Location" }, v: "Lima, Perú" },
     { k: { es: "Idiomas", en: "Languages" }, v: { es: "Español (nativo), Inglés (intermedio)", en: "Spanish (native), English (intermediate)" } },
     { k: { es: "Estado", en: "Status" }, v: { es: "Abierto a prácticas e investigación", en: "Open to internships & research" } }
@@ -110,7 +110,7 @@ window.CONTENT = {
       title: { es: "Ingeniería Biomédica", en: "Biomedical Engineering" },
       org: "PUCP",
       points: [
-        { es: "Estudiante de octavo ciclo (VIII).", en: "Eighth-semester (VIII) student." },
+        { es: "Estudiante de último año.", en: "Final-year student." },
         { es: "Facultad de Ciencias e Ingeniería.", en: "Faculty of Science and Engineering." },
         { es: "Carrera de 10 semestres: Bachiller en Ciencias con mención en Ingeniería Biomédica y título de Ingeniero Biomédico.", en: "10-semester program: Bachelor of Science in Biomedical Engineering and professional degree as Biomedical Engineer." }
       ],
