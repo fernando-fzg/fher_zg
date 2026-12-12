@@ -116,8 +116,20 @@ Al inicio de `practicas.gs`:
 
 Después de cambiar algo, pega de nuevo el archivo en Apps Script y ejecuta `probar`.
 
+### Interruptor y categorías
+- **Búsqueda encendida / apagada** (arriba a la derecha): apágala cuando ya tengas empleo; el lector sigue revisando tu correo pero no guarda ofertas nuevas. Enciéndela cuando tu contrato esté por terminar. Las ofertas que ya tienes se conservan.
+- **Tres categorías**, cada una con su propio interruptor:
+  - *Practicante preprofesional*: para estudiantes de últimos ciclos.
+  - *Practicante profesional*: para egresados y bachilleres (incluye programas trainee).
+  - *Ingeniero biomédico*: puestos de ingeniero junior.
+  Una categoría apagada no guarda ofertas nuevas y se oculta del panel. Haz clic en el nombre de una categoría para ver solo sus ofertas.
+- El lector asigna la categoría según el aviso (`categorizar()` en `practicas.gs`). La configuración se guarda en la tabla `modules` (clave `practicas`) y la función `ingest_ofertas` la respeta.
+
+> Si ejecutaste `supabase/ofertas.sql` antes de este cambio, vuelve a ejecutarlo: agrega la columna `categoria` y actualiza la función. Tus ofertas se conservan.
+
 ### En el panel
 - El menú muestra cuántas ofertas nuevas no has visto.
-- Cada oferta tiene un estado: nueva → guardada → postulé → entrevista → descartada. Para que no vuelva a aparecer, márcala como **Descartada** (si la eliminas y vuelve a llegar en una alerta, se agrega otra vez).
+- **✓ Ya postulé** saca la oferta de la lista "Por postular"; la encuentras en el filtro **Postuladas**, donde **↺ No he postulado** la devuelve a la lista.
+- Cada oferta también tiene un estado: nueva → guardada → postulé → entrevista → descartada. Para que no vuelva a aparecer, márcala como **Descartada** (si la eliminas y vuelve a llegar en una alerta, se agrega otra vez).
 - Si pones una **fecha límite**, se crea una actividad "Postular: …" en el calendario.
 - **+ Agregar oferta** sirve para convocatorias que encuentres por tu cuenta.

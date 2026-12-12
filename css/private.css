@@ -194,6 +194,30 @@ dialog .foot .left { margin-right: auto; }
 .job-notes { font-size: .82rem; color: var(--muted); white-space: pre-wrap; }
 .job-side { display: grid; gap: 6px; justify-items: end; }
 .job-estado { width: auto; border-width: 2px; font-size: .8rem; padding: .35em .6em; }
+.jsearch-cat { list-style: none; margin: 8px 0 0 -18px; font: 700 .66rem var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+/* Interruptores */
+.switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; position: relative; user-select: none; }
+.switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.switch .slider { width: 40px; height: 22px; border-radius: 999px; background: var(--line); position: relative; transition: background .2s; flex: none; }
+.switch .slider::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .2s; }
+.switch input:checked + .slider { background: var(--ok, #2a9d8f); }
+.switch input:checked + .slider::after { transform: translateX(18px); }
+.switch input:focus-visible + .slider { outline: 2px solid var(--accent); outline-offset: 2px; }
+.switch .lbl { font: 700 .82rem var(--display); color: var(--ink); }
+.switch.big { padding: .35em .8em .35em .45em; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+/* Categorías */
+.jcats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.jcat { display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-box, 12px); padding: 12px 14px; }
+.jcat.sel { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.jcat.off { opacity: .55; }
+.jcat-main { flex: 1; text-align: left; border: 0; background: transparent; color: var(--ink); cursor: pointer; padding: 0; display: grid; gap: 2px; font: inherit; }
+.jcat-main:disabled { cursor: default; }
+.jcat-main b { font: 800 1rem var(--display); letter-spacing: -.02em; }
+.jcat-main span { font-size: .76rem; color: var(--muted); }
+.jcat-main em { font: 600 .72rem var(--mono); font-style: normal; color: var(--muted); margin-top: 4px; }
+.jcat.sel .jcat-main em { color: var(--ink); }
+#view-practicas.paused .jobs, #view-practicas.paused .kpis { opacity: .7; }
+.job-apply.undo { color: var(--muted); }
 .jsearch { padding-left: 18px; margin: 6px 0 0; display: grid; gap: 6px; font-size: .82rem; }
 .jsearch a { font-size: .74rem; margin-left: 6px; }
 @media (max-width: 640px) { .job { grid-template-columns: 1fr; } .job-side { justify-items: start; grid-auto-flow: column; } }

@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script>try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
   <link rel="stylesheet" href="css/base.css?v=20261108c">
-  <link rel="stylesheet" href="css/private.css?v=20261212">
+  <link rel="stylesheet" href="css/private.css?v=20261212b">
 </head>
 <body class="private">
 
@@ -230,10 +230,17 @@
       <div class="page-head">
         <div><div class="eyebrow">Desarrollo profesional</div><h1>Prácticas</h1></div>
         <div class="actions">
+          <label class="switch big" title="Apágala si ya tienes empleo; enciéndela cuando tu contrato esté por terminar">
+            <input type="checkbox" id="jobActivo" checked><span class="slider"></span><span class="lbl" id="jobActivoLbl">Búsqueda encendida</span>
+          </label>
           <button class="btn primary" id="addJob">+ Agregar oferta</button>
           <button class="btn" id="reloadJobs">⟳ Actualizar</button>
         </div>
       </div>
+      <div class="alert info" id="jobPaused" hidden style="margin-bottom:16px">
+        <b>Búsqueda apagada.</b> El lector no guardará ofertas nuevas mientras tengas empleo. Enciéndela cuando tu contrato esté por terminar; tus ofertas guardadas siguen aquí.
+      </div>
+      <div class="jcats" id="jobCats"></div>
       <div class="kpis" id="jobKpis"></div>
       <div class="grid-side">
         <div class="stack">
@@ -241,11 +248,10 @@
           <div class="row">
             <input id="jobQ" type="search" placeholder="Buscar por cargo, empresa, plataforma…" style="flex:1;min-width:180px">
             <select id="jobEstadoFiltro" style="width:auto">
-              <option value="activas">Activas</option>
-              <option value="nueva">Nuevas</option>
-              <option value="guardada">Guardadas</option>
-              <option value="postule">Postulé</option>
-              <option value="entrevista">Entrevista</option>
+              <option value="disponibles">Por postular</option>
+              <option value="nueva">Solo nuevas</option>
+              <option value="postuladas">Postuladas</option>
+              <option value="entrevista">Entrevistas</option>
               <option value="descartada">Descartadas</option>
               <option value="todas">Todas</option>
             </select>
@@ -349,6 +355,7 @@
       <div><label>Ubicación</label><input name="ubicacion"></div>
     </div>
     <div><label>Enlace de la oferta</label><input name="url" type="url" required placeholder="https://…"></div>
+    <div><label>Categoría</label><select name="categoria" id="jobCat"></select></div>
     <div class="grid-2">
       <div><label>Tipo</label><select name="tipo" id="jobTipo"></select></div>
       <div><label>Estado</label><select name="estado" id="jobEstado"></select></div>
@@ -372,6 +379,6 @@
 <script src="js/calendar.js?v=20261212"></script>
 <script src="js/health.js?v=20261108c"></script>
 <script src="js/menu.js?v=20261108c"></script>
-<script src="js/practicas.js?v=20261212"></script>
+<script src="js/practicas.js?v=20261212b"></script>
 </body>
 </html>

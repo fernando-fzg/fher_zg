@@ -52,6 +52,8 @@ const REGLAS = [
   [/mantenimiento|soporte t[eé]cnico|servicio t[eé]cnico|field service|ingenier[oa] de (servicio|campo|aplicaciones)|especialista de producto|product specialist|aplicaciones cl[ií]nicas|calibraci|metrolog|validaci[oó]n|aseguramiento de (la )?calidad|control de calidad|asuntos regulatorios|regulatory|buenas pr[aá]cticas|\bbpm\b|gesti[oó]n de (equipos|tecnolog)|ventas t[eé]cnicas|venta de equipos|instalaci[oó]n de equipos/i, 2, "rol"],
   // Prácticas / estudiante
   [/practicante|(?<!buenas )pr[aá]cticas?|pre[\s-]?profesional|trainee|intern\b|internship|pasant[ií]a|estudiante|[uú]ltimos? ciclos?/i, 3, "practica"],
+  // Puestos de ingeniero para quien recién empieza
+  [/\bjunior\b|\bjr\.?\b|reci[eé]n egresad|sin experiencia|0 ?a ?1 a[nñ]o|1 a[nñ]o de experiencia|entry level/i, 2, "junior"],
   // Proyectos e investigación
   [/proyecto|investigaci[oó]n|innovaci[oó]n|research|startup|i\+d/i, 1, "proyecto"],
   // Restan: experiencia o cargos que no aplican
@@ -69,6 +71,15 @@ const TIPOS = [
   ["proyectos", /proyecto|investigaci[oó]n|innovaci[oó]n|research|startup|universidad/i]
 ];
 
+/* ---------- Categoría ----------
+   preprofesional: estudiantes · profesional: egresados/bachilleres · ingeniero: puestos de ingeniero */
+function categorizar(texto) {
+  if (/pre[\s-]?profesional/i.test(texto)) return "preprofesional";
+  if (/practicante profesional|pr[aá]cticas? profesional|egresad|bachiller|reci[eé]n graduad|trainee|graduate program/i.test(texto)) return "profesional";
+  if (/practicante|(?<!buenas )pr[aá]cticas?\b|pasant[ií]a|\bintern\b|internship|estudiante|[uú]ltimos? ciclos?/i.test(texto)) return "preprofesional";
+  return "ingeniero";
+}
+
 /* ---------- Puntaje ---------- */
 function evaluar(texto) {
   let puntaje = 0;
@@ -82,7 +93,7 @@ function evaluar(texto) {
   });
   const encaja = grupos.carrera || (grupos.salud && (grupos.afin || grupos.rol));
   const tipo = (TIPOS.find(([, re]) => re.test(texto)) || ["otro"])[0];
-  return { puntaje, motivos, encaja: !!encaja && puntaje >= CONFIG.puntajeMinimo, tipo };
+  return { puntaje, motivos, encaja: !!encaja && puntaje >= CONFIG.puntajeMinimo, tipo, categoria: categorizar(texto) };
 }
 
 /* ---------- Lectura de un correo ---------- */
@@ -148,6 +159,7 @@ function extraerAvisos(html, plataforma, fecha) {
       ubicacion: a.ubicacion || null,
       url: a.url,
       tipo: ev.tipo,
+      categoria: ev.categoria,
       puntaje: ev.puntaje,
       motivos: ev.motivos,
       fecha_aviso: fecha ? new Date(fecha).toISOString() : null,
@@ -215,7 +227,7 @@ function probar() {
   const { hilos, ofertas } = leerCorreos(20);
   console.log("Consulta: " + consultaGmail() + " → " + hilos.length + " hilos");
   ofertas.sort((a, b) => b.puntaje - a.puntaje).forEach((o) =>
-    console.log(`${o.encaja ? "✔" : "✘"} [${o.puntaje}] ${o.titulo} — ${o.empresa || "?"} (${o.fuente}, ${o.tipo}) ${o.motivos.join(", ")}`));
+    console.log(`${o.encaja ? "✔" : "✘"} [${o.puntaje}] ${o.titulo} — ${o.empresa || "?"} (${o.fuente}, ${o.categoria}, ${o.tipo}) ${o.motivos.join(", ")}`));
 }
 
 /** Ejecútala una vez: crea el activador que corre cada 2 horas. */
@@ -226,4 +238,4 @@ function instalar() {
 }
 
 // Para pruebas fuera de Apps Script (Node.js)
-if (typeof module !== "undefined") module.exports = { evaluar, extraerAvisos, huella, normalizar, CONFIG };
+if (typeof module !== "undefined") module.exports = { evaluar, categorizar, extraerAvisos, huella, normalizar, CONFIG };

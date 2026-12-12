@@ -29,6 +29,11 @@ create table if not exists public.ofertas (
 );
 create index if not exists ofertas_creada_idx on public.ofertas (creada desc);
 
+-- Categoría: practicante preprofesional · practicante profesional · ingeniero biomédico
+alter table public.ofertas add column if not exists categoria text not null default 'preprofesional';
+alter table public.ofertas drop constraint if exists ofertas_categoria_check;
+alter table public.ofertas add constraint ofertas_categoria_check check (categoria in ('preprofesional', 'profesional', 'ingeniero'));
+
 alter table public.ofertas enable row level security;
 drop policy if exists "owner_only" on public.ofertas;
 create policy "owner_only" on public.ofertas
@@ -62,6 +67,9 @@ revoke all on public.ingest_tokens from anon, authenticated;
 
 -- ---------- Ingreso de ofertas desde el lector ----------
 -- Solo puede AGREGAR ofertas nuevas (no leer, editar ni borrar) y exige el token.
+-- Respeta el interruptor del panel (tabla modules, clave 'practicas'):
+--   { "activo": false } → no guarda nada
+--   { "categorias": { "ingeniero": false } } → no guarda esa categoría
 create or replace function public.ingest_ofertas(p_token text, p_ofertas jsonb)
 returns int
 language plpgsql
@@ -69,7 +77,8 @@ security definer
 set search_path = public, extensions
 as $$
 declare
-  n int := 0;
+  n   int := 0;
+  cfg jsonb;
 begin
   if p_token is null or not exists (
     select 1 from public.ingest_tokens where token_hash = encode(digest(p_token, 'sha256'), 'hex')
@@ -80,7 +89,17 @@ begin
     raise exception 'lista de ofertas inválida';
   end if;
 
-  insert into public.ofertas (id, fuente, titulo, empresa, ubicacion, url, tipo, puntaje, motivos, fecha_aviso)
+  select m.data into cfg from public.modules m
+  where m.key = 'practicas' order by m.updated_at desc limit 1;
+
+  if coalesce((cfg ->> 'activo')::boolean, true) is false then
+    insert into public.ofertas_meta (clave, valor, actualizada)
+    values ('ultima_revision', jsonb_build_object('recibidas', jsonb_array_length(p_ofertas), 'nuevas', 0, 'pausado', true), now())
+    on conflict (clave) do update set valor = excluded.valor, actualizada = now();
+    return 0;
+  end if;
+
+  insert into public.ofertas (id, fuente, titulo, empresa, ubicacion, url, tipo, categoria, puntaje, motivos, fecha_aviso)
   select left(o ->> 'id', 80),
          left(coalesce(o ->> 'fuente', 'correo'), 40),
          left(o ->> 'titulo', 300),
@@ -88,6 +107,7 @@ begin
          left(o ->> 'ubicacion', 200),
          left(o ->> 'url', 2000),
          case when o ->> 'tipo' in ('clinica', 'farma', 'equipos', 'publico', 'proyectos') then o ->> 'tipo' else 'otro' end,
+         case when o ->> 'categoria' in ('profesional', 'ingeniero') then o ->> 'categoria' else 'preprofesional' end,
          (o ->> 'puntaje')::int,
          coalesce(array(select left(x, 60) from jsonb_array_elements_text(coalesce(o -> 'motivos', '[]'::jsonb)) x limit 20), '{}'),
          coalesce((o ->> 'fecha_aviso')::timestamptz, now())
@@ -95,6 +115,7 @@ begin
   where coalesce(o ->> 'id', '') <> ''
     and coalesce(o ->> 'titulo', '') <> ''
     and o ->> 'url' ~ '^https://'
+    and coalesce((cfg -> 'categorias' ->> coalesce(o ->> 'categoria', 'preprofesional'))::boolean, true)
   on conflict (id) do nothing;
   get diagnostics n = row_count;
 
