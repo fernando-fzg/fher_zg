@@ -15,7 +15,7 @@ window.CONTENT = {
   // true = foto SIN fondo (PNG transparente, ej. assets/foto.png) que "sale" del círculo amarillo.
   // false = foto normal recortada dentro del círculo.
   photoCutout: false,
-  cv: { es: "assets/cv-es.pdf", en: "assets/cv-en.pdf" },
+  cv: { es: "assets/cv-es.pdf", en: "assets/cv-es.pdf" },
 
   tagline: {
     es: "Diseño soluciones que conectan la ingeniería con la salud: señales biomédicas, modelado fisiológico y dispositivos médicos.",
