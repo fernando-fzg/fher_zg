@@ -101,6 +101,7 @@ async function startApp(mode, sb, user) {
   $("#appView").hidden = false;
   $("#userLabel").textContent = mode === "local" ? "modo local" : user.email;
   setSync(mode === "local" ? "● guardado local" : "● sincronizado");
+  Modules.practicas?.init();   // muestra en el menú cuántas ofertas nuevas hay
   let v = "schedule";
   try { v = localStorage.getItem("fz-view") || v; } catch (_) {}
   showView(Modules[v] ? v : "schedule");

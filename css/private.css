@@ -89,7 +89,7 @@ dialog h3::after { content: "."; color: var(--accent); }
 /* ---------- Calendario ---------- */
 .cal-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
 .cal-head h2 { font-size: 1.15rem; margin: 0 8px; min-width: 170px; text-transform: capitalize; }
-.cal { display: grid; grid-template-columns: repeat(7, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
 .cal .dow { font: 500 .72rem var(--mono); color: var(--muted); text-align: center; padding: 6px 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface-2); }
 .cal .cell { min-height: 96px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 4px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; background: var(--surface); }
 .cal .cell:hover { background: var(--surface-2); }
@@ -167,6 +167,36 @@ dialog .foot .left { margin-right: auto; }
 .recipe-ing li.have { color: var(--ok); }
 .recipe-ing li.missing { color: var(--warn); }
 .recipe-ing li.staple { color: var(--muted); }
+
+/* Prácticas */
+.nav-badge { margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: var(--on-accent, #111);
+  font: 700 .7rem/20px var(--display); text-align: center; }
+.jfilters { display: flex; flex-wrap: wrap; gap: 6px; }
+.jfilter { border: 1px solid var(--line); background: var(--surface); color: var(--muted); border-radius: 999px; padding: .4em .9em; font: 600 .8rem var(--display); cursor: pointer; }
+.jfilter span { font-family: var(--mono); font-weight: 500; opacity: .7; margin-left: 2px; }
+.jfilter:hover { color: var(--ink); }
+.jfilter.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.jobs { display: grid; gap: 10px; }
+.job { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-box, 12px); padding: 14px 16px; }
+.job.descartada { opacity: .55; }
+.job-main { display: grid; gap: 4px; min-width: 0; }
+.job-top { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.jnew, .jtipo, .jscore { font: 700 .62rem var(--display); letter-spacing: .1em; text-transform: uppercase; padding: .25em .6em; border-radius: 999px; }
+.jnew { background: var(--accent); color: var(--on-accent, #111); }
+.jtipo { background: var(--surface-2); color: var(--muted); }
+.jscore { border: 1px solid var(--line); color: var(--ink); cursor: help; }
+.jscore.manual { cursor: default; color: var(--muted); }
+.job-title { font: 700 1.05rem/1.3 var(--display); color: var(--ink); text-decoration: none; letter-spacing: -.01em; }
+.job-title:hover { text-decoration: underline; }
+.job-meta { font: .74rem var(--mono); color: var(--muted); }
+.job-limit { font-size: .8rem; font-weight: 600; color: var(--accent-ink, var(--ink)); }
+.job-limit.late { color: var(--signal); }
+.job-notes { font-size: .82rem; color: var(--muted); white-space: pre-wrap; }
+.job-side { display: grid; gap: 6px; justify-items: end; }
+.job-estado { width: auto; border-width: 2px; font-size: .8rem; padding: .35em .6em; }
+.jsearch { padding-left: 18px; margin: 6px 0 0; display: grid; gap: 6px; font-size: .82rem; }
+.jsearch a { font-size: .74rem; margin-left: 6px; }
+@media (max-width: 640px) { .job { grid-template-columns: 1fr; } .job-side { justify-items: start; grid-auto-flow: column; } }
 
 /* Impresión del horario */
 @media print {

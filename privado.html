@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script>try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
   <link rel="stylesheet" href="css/base.css?v=20261108c">
-  <link rel="stylesheet" href="css/private.css?v=20261108c">
+  <link rel="stylesheet" href="css/private.css?v=20261212">
 </head>
 <body class="private">
 
@@ -61,6 +61,8 @@
     <div class="group">Vida saludable</div>
     <button class="nav-item" data-view="health">♥ Registro corporal</button>
     <button class="nav-item" data-view="menu">◍ Despensa y menú</button>
+    <div class="group">Desarrollo profesional</div>
+    <button class="nav-item" data-view="practicas">◎ Prácticas <span class="nav-badge" id="jobBadge" hidden></span></button>
     <div class="foot">
       <span class="sync" id="syncState">—</span>
       <span id="userLabel" class="mono"></span>
@@ -222,6 +224,52 @@
         <ul class="shop" id="shopList"></ul>
       </div>
     </section>
+
+    <!-- ---------- PRÁCTICAS ---------- -->
+    <section class="view" id="view-practicas">
+      <div class="page-head">
+        <div><div class="eyebrow">Desarrollo profesional</div><h1>Prácticas</h1></div>
+        <div class="actions">
+          <button class="btn primary" id="addJob">+ Agregar oferta</button>
+          <button class="btn" id="reloadJobs">⟳ Actualizar</button>
+        </div>
+      </div>
+      <div class="kpis" id="jobKpis"></div>
+      <div class="grid-side">
+        <div class="stack">
+          <div class="jfilters" id="jobTipos"></div>
+          <div class="row">
+            <input id="jobQ" type="search" placeholder="Buscar por cargo, empresa, plataforma…" style="flex:1;min-width:180px">
+            <select id="jobEstadoFiltro" style="width:auto">
+              <option value="activas">Activas</option>
+              <option value="nueva">Nuevas</option>
+              <option value="guardada">Guardadas</option>
+              <option value="postule">Postulé</option>
+              <option value="entrevista">Entrevista</option>
+              <option value="descartada">Descartadas</option>
+              <option value="todas">Todas</option>
+            </select>
+            <select id="jobOrden" style="width:auto">
+              <option value="puntaje">Mejor puntaje</option>
+              <option value="reciente">Más recientes</option>
+              <option value="limite">Fecha límite</option>
+            </select>
+          </div>
+          <div class="jobs" id="jobList"></div>
+        </div>
+        <div class="card stack">
+          <h3 style="font-size:1rem;margin:0">Cómo llegan las ofertas</h3>
+          <p class="note" style="margin:0">Cada 2 horas el lector revisa en tu correo las alertas de LinkedIn, Computrabajo, Bumeran, Indeed y otras plataformas. Solo guarda prácticas de tu carrera o del sector salud que piden carreras afines (electrónica, mecatrónica, eléctrica, industrial…) y las marca como <b>nuevas</b>.</p>
+          <p class="note mono" id="jobLast" style="margin:0"></p>
+          <details>
+            <summary class="note" style="cursor:pointer">Búsquedas sugeridas para crear alertas</summary>
+            <p class="note">Abre cada búsqueda y activa la alerta de empleo. Haz lo mismo en Computrabajo y Bumeran con estas palabras.</p>
+            <ul class="jsearch" id="jobSearches"></ul>
+          </details>
+          <p class="note" style="margin:0">Pasa el mouse sobre el puntaje para ver por qué se eligió cada oferta. Si pones una fecha límite, se agrega al calendario.</p>
+        </div>
+      </div>
+    </section>
   </main>
 </div>
 
@@ -292,13 +340,38 @@
   </form>
 </dialog>
 
+<dialog id="jobDlg">
+  <form method="dialog" id="jobForm">
+    <h3 id="jobDlgTitle">Oferta</h3>
+    <div><label>Cargo</label><input name="titulo" required></div>
+    <div class="grid-2">
+      <div><label>Empresa</label><input name="empresa"></div>
+      <div><label>Ubicación</label><input name="ubicacion"></div>
+    </div>
+    <div><label>Enlace de la oferta</label><input name="url" type="url" required placeholder="https://…"></div>
+    <div class="grid-2">
+      <div><label>Tipo</label><select name="tipo" id="jobTipo"></select></div>
+      <div><label>Estado</label><select name="estado" id="jobEstado"></select></div>
+    </div>
+    <div><label>Fecha límite para postular (opcional)</label><input type="date" name="fecha_limite"></div>
+    <div><label>Notas</label><textarea name="notas" rows="3" placeholder="Requisitos, contacto, documentos enviados…"></textarea></div>
+    <p class="note" id="jobMotivos" style="margin:0"></p>
+    <div class="foot">
+      <button type="button" class="btn danger left" id="delJob">Eliminar</button>
+      <button type="button" class="btn" data-close>Cancelar</button>
+      <button type="submit" class="btn primary">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="js/supabase-config.js?v=20261108c"></script>
 <script src="js/recipes.js?v=20261108c"></script>
-<script src="js/app.js?v=20261108c"></script>
+<script src="js/app.js?v=20261212"></script>
 <script src="js/schedule.js?v=20261108c"></script>
-<script src="js/calendar.js?v=20261108c"></script>
+<script src="js/calendar.js?v=20261212"></script>
 <script src="js/health.js?v=20261108c"></script>
 <script src="js/menu.js?v=20261108c"></script>
+<script src="js/practicas.js?v=20261212"></script>
 </body>
 </html>

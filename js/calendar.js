@@ -10,6 +10,7 @@
     lab: { n: "Laboratorio", c: "#0a9396" },
     meeting: { n: "Reunión", c: "#3a86ff" },
     personal: { n: "Personal", c: "#6a994e" },
+    job: { n: "Postulación", c: "#2a9d8f" },
     other: { n: "Otro", c: "#6c757d" }
   };
   const E = () => Store.get("events", []);

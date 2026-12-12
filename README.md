@@ -5,7 +5,7 @@ Sitio personal estático (HTML, CSS y JS, sin compilación) con dos partes:
 | Página | Qué contiene | Acceso |
 |---|---|---|
 | `index.html` | Perfil profesional, proyectos, trayectoria, habilidades, publicaciones y contacto (ES/EN) | Público |
-| `privado.html` | Horario, calendario, registro corporal, despensa y menú semanal | Solo tú (Supabase) |
+| `privado.html` | Horario, calendario, registro corporal, despensa y menú semanal, buscador de prácticas | Solo tú (Supabase) |
 
 ## Estructura
 
@@ -24,7 +24,10 @@ js/calendar.js        Calendario de actividades
 js/health.js          Registro corporal y metas
 js/recipes.js         ← Base de recetas e ingredientes (editable)
 js/menu.js            Generador de menú (motor de reglas, sin IA)
+js/practicas.js       Buscador de prácticas (ofertas, estados, fechas límite)
 supabase/schema.sql   Tabla y reglas de seguridad
+supabase/ofertas.sql  Tabla de ofertas y función de ingreso del lector
+apps-script/practicas.gs  Lector de alertas de empleo (Google Apps Script)
 assets/               Foto, CV y fotos de proyectos
 ```
 
@@ -77,3 +80,44 @@ El menú se genera con reglas, sin depender de ninguna IA:
 4. Las porciones se ajustan (×0.75 a ×1.75) a tus calorías objetivo: 25 % desayuno, 40 % almuerzo y 35 % cena.
 
 Para agregar recetas, edita `js/recipes.js`. Si en el futuro conectas una IA, basta con reemplazar `generateWeek()` en `js/menu.js`.
+
+## Buscador de prácticas
+
+La sección **Prácticas** del panel reúne convocatorias de tu carrera y del sector salud que piden carreras afines (electrónica, mecatrónica, eléctrica, industrial, mecánica…). Las ofertas llegan solas desde las **alertas de empleo por correo** de LinkedIn, Computrabajo, Bumeran, Indeed, Laborum y otras plataformas. No se entra a ninguna cuenta ni se copia ningún sitio: un script lee las alertas que ya te llegan.
+
+```
+Alertas por correo ──► Apps Script (cada 2 h, en tu Gmail) ──► Supabase `ofertas` ──► privado.html › Prácticas
+                        filtra y pone puntaje                   solo tu correo lee/edita
+```
+
+### 1. Crear la tabla
+1. En Supabase → **SQL Editor**, ejecuta `supabase/ofertas.sql`.
+2. En una consulta nueva, ejecuta el bloque **PASO SIGUIENTE** que está al final de ese archivo. Te devuelve un **token**: cópialo, solo se muestra esa vez.
+
+### 2. Crear las alertas de empleo
+En cada plataforma, haz una búsqueda y activa la alerta por correo (frecuencia diaria o inmediata). En el panel, **Prácticas → Búsquedas sugeridas** trae enlaces listos para LinkedIn e Indeed. Ejemplos: *practicante ingeniería biomédica*, *practicante equipos médicos*, *practicante ingeniería clínica*, *practicante electrónica hospital*, *practicante mantenimiento clínica*. Las alertas deben llegar al Gmail donde instales el lector.
+
+### 3. Instalar el lector (Google Apps Script)
+1. Entra a <https://script.google.com> con la cuenta de Gmail que recibe las alertas → **Nuevo proyecto**.
+2. Borra el contenido de `Código.gs` y pega todo `apps-script/practicas.gs`. Guarda.
+3. **Configuración del proyecto (⚙) → Propiedades del script**, agrega:
+   - `SUPABASE_URL`: la misma de `js/supabase-config.js`.
+   - `SUPABASE_ANON_KEY`: la misma clave pública de `js/supabase-config.js`.
+   - `INGEST_TOKEN`: el token del paso 1.
+4. Arriba elige la función `probar` y pulsa **Ejecutar**. Google te pedirá permisos para leer tu Gmail: acéptalos. En el **Registro de ejecución** verás qué ofertas encontró (✔ encaja · ✘ descartada) y por qué.
+5. Elige `revisarAlertas` y **Ejecutar** una vez: guarda las ofertas y etiqueta los correos como `Prácticas/procesado`.
+6. Elige `instalar` y **Ejecutar**: desde ahora corre sola cada 2 horas. Esto también mantiene activo tu proyecto gratuito de Supabase.
+
+### Ajustar el filtro
+Al inicio de `practicas.gs`:
+- `REGLAS`: palabras que suman o restan puntos. Una oferta entra si es de tu carrera, o si es del sector salud y pide una carrera afín o un rol técnico (mantenimiento, servicio técnico, calidad, especialista de producto…), y además llega a `puntajeMinimo`.
+- `TIPOS`: cómo se clasifica (clínicas, farmacéuticas, equipos médicos, sector público, proyectos).
+- `plataformas`: remitentes que se leen. Para agregar una, añade su dominio.
+
+Después de cambiar algo, pega de nuevo el archivo en Apps Script y ejecuta `probar`.
+
+### En el panel
+- El menú muestra cuántas ofertas nuevas no has visto.
+- Cada oferta tiene un estado: nueva → guardada → postulé → entrevista → descartada. Para que no vuelva a aparecer, márcala como **Descartada** (si la eliminas y vuelve a llegar en una alerta, se agrega otra vez).
+- Si pones una **fecha límite**, se crea una actividad "Postular: …" en el calendario.
+- **+ Agregar oferta** sirve para convocatorias que encuentres por tu cuenta.
